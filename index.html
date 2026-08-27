@@ -1,0 +1,601 @@
+
+  <!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বাংলা সংবাদ | সর্বশেষ খবর</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Noto Sans Bengali", sans-serif;
+            background: #f5f6f8;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .top-bar {
+            background: #111827;
+            color: white;
+            padding: 8px 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .site-header {
+            background: white;
+            padding: 22px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 38px;
+            color: #c1121f;
+            line-height: 1.2;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 15px;
+            margin-top: 3px;
+        }
+
+        .date-box {
+            color: #555;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .nav {
+            background: #c1121f;
+            color: white;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            padding: 12px 16px;
+            display: block;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .nav a:hover {
+            background: #8f0d17;
+        }
+
+        .breaking {
+            max-width: 1300px;
+            margin: 15px auto;
+            background: white;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .breaking-title {
+            background: #dc5f0c;
+            color: white;
+            padding: 1px 10px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .breaking-text {
+            padding: 2px 8px;
+            color: #c1121f;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            border-left: 5px solid #c1121f;
+            padding-left: 10px;
+            margin: 20px 0 15px;
+            font-size: 25px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .featured {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .featured-image {
+            height: 320px;
+            background: linear-gradient(135deg, #374151, #9ca3af);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .featured-content {
+            padding: 18px;
+        }
+
+        .featured-content h2 {
+            font-size: 28px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .featured-content p {
+            color: #666;
+        }
+
+        .side-news {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .side-news article {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .side-news article:last-child {
+            border-bottom: 0;
+        }
+
+        .side-news h3 {
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .news-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .news-image {
+            height: 170px;
+            background: #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+        }
+
+        .news-card-content {
+            padding: 14px;
+        }
+
+        .category {
+            color: #c1121f;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .news-card h3 {
+            font-size: 18px;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 40px;
+        }
+
+        .footer h2 {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .footer p {
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .date-box {
+                text-align: center;
+            }
+
+            .main-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-inner {
+                justify-content: center;
+            }
+
+            .nav a {
+                padding: 9px 10px;
+                font-size: 14px;
+            }
+
+            .featured-image {
+                height: 220px;
+            }
+
+            .logo h1 {
+                font-size: 32px;
+            }
+         
+        }
+        /* মেইন লেআউট গ্রিড */
+.container {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* বামে প্রধান সংবাদ বড়, ডানে সাইডবার */
+    gap: 30px;
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* প্রধান সংবাদ কার্ড স্টাইল */
+.featured-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+.featured-card img {
+    width: 100%;
+    height: 450px; /* কম্পিউটারে বড় ছবি */
+    object-fit: cover;
+}
+.featured-details {
+    padding: 20px;
+}
+.featured-details h3 {
+    font-size: 28px;
+    margin: 10px 0;
+    color: #111;
+}
+.featured-details p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* ডানপাশের সর্বশেষ খবরের স্ক্রল সিস্টেম */
+.latest-news-scroll {
+    max-height: 500px; /* নির্দিষ্ট উচ্চতার পর স্ক্রলবার আসবে */
+    overflow-y: auto;  /* নিচে নিচে স্ক্রল করার জন্য */
+    padding-right: 10px;
+}
+.latest-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+.latest-item a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s;
+    display: block;
+}
+.latest-item a:hover {
+    color: #003366; /* হোভার করলে নীল হবে */
+}
+
+/* আরও পড়ুন বাটন স্টাইল */
+.read-more-btn {
+    display: inline-block;
+    background-color: #003366;
+    color: #fff !important;
+    padding: 10px 22px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+.read-more-btn:hover {
+    background-color: #002244;
+}
+
+/* 📱 মোবাইল বা ফোনের জন্য রেসপনসিভ */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr; /* ফোনে একটির নিচে আরেকটি চলে আসবে */
+        padding: 0 10px;
+    }
+    .featured-card img {
+        height: 220px; /* মোবাইলে ছবির উচ্চতা পারফেক্ট দেখাবে */
+    }
+    .featured-details h3 {
+        font-size: 20px;
+    }
+}
+/* ডানপাশের সর্বশেষ সংবাদের লিংক সরাসরি লাল করার জন্য */
+#latest-news-container .latest-item a, 
+.latest-item a {
+    color: #cc0000 !important; /* নিখুঁত লাল কালার */
+    text-decoration: none !important;
+}
+
+#latest-news-container .latest-item a:hover, 
+.latest-item a:hover {
+    color: #990000 !important; /* মাউস নিলে গাঢ় লাল */
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">বাংলা সংবাদ — সত্য ও নির্ভরযোগ্য খবর</div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo">
+                <h1>বাংলা সংবাদ</h1>
+                <p>সর্বশেষ সংবাদ সবার আগে</p>
+            </div>
+            <div id="live-date">তারিখ লোড হচ্ছে...</div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="home.html">হোম</a>
+            <a href="national.html">জাতীয়</a>
+            <a href="politics.html">রাজনীতি</a>
+            <a href="international.html">আন্তর্জাতিক</a>
+            <a href="economy.html">অর্থনীতি</a>
+            <a href="sports.html">খেলাধুলা</a>
+            <a href="entertainment.html">বিনোদন</a>
+            <a href="technology.html">প্রযুক্তি</a>
+            <a href="more.html">আরও</a>
+        </div>
+    </nav>
+
+    <div class="breaking">
+      <div class="breaking-news-container" style="display: flex; align-items: center; background: #e60000; color: #fff; padding: 15px;">
+    <!-- ব্রেকিং নিউজ টাইটেল বক্স -->
+    <span class="breaking-title" style="background: #111; padding: 5px 15px; font-weight: bold; white-space: nowrap;">ব্রেকিং নিউজ:</span>
+    
+    <!-- ডান থেকে বামে স্ক্রোল হওয়ার টেক্সট -->
+    <marquee direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();" style="font-size: 16px; font-weight: bold; margin-left: 10px;">
+        আজকের সর্বশেষ গুরুত্বপূর্ণ খবর এখানে স্ক্রোল হবে... দেশের অর্থনীতি সচল রাখতে নতুন মেগা প্রকল্প অনুমোদন... বিশ্ব জলবায়ু সম্মেলনে বড় চুক্তির ঘোষণা...
+    </marquee>
+</div>
+
+
+
+    </div>
+
+    <main class="container">
+    <!-- প্রধান সংবাদ সেকশন (এখন গুগল শিট থেকে ডাইনামিকালি লোড হবে) -->
+    <div id="main-featured-news-news">
+        <!-- জাভাস্ক্রিপ্ট দিয়ে এখানে ছবি, টাইটেল, সামারি ও আরও পড়ুন বাটন আসবে -->
+    </div>
+
+    <!-- ডানপাশের সর্বশেষ সংবাদ সেকশন -->
+    <aside class="sidebar">
+        <h2>সর্বশেষ সংবাদ</h2>
+        <div class="latest-news-scroll" id="latest-news-container">
+            <!-- জাভাস্ক্রিপ্ট দিয়ে এখানে শুধু শিরোনামগুলো আসবে এবং স্ক্রল হবে -->
+        </div>
+    </aside>
+</main>
+
+    
+
+</section>
+            </aside>
+        </section>
+
+
+
+
+
+
+        <h2 class="section-title">সর্বশেষ খবর</h2>
+        <section class="news-grid" id="news-container">
+            <article class="news-card">
+                <div class="news-image"><img src="Songsodhvobo.img.jpeg" img sizes height="170px" width="410px"></div>
+                <div class="news-card-content">
+                    <div class="category"><a href="national.html">জাতীয়</div>
+                    <h3>দেশের সর্বশেষ খবর ও গুরুত্বপূর্ণ আপডেট</a></h3>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <div class="news-image"><img src="politics.jpeg" img sizes height="170px" width="410px"></div>
+                <div class="news-card-content">
+                    <div class="category"><a href="politics.html">রাজনীতি</div>
+                    <h3>রাজনীতির নতুন খবর ও সর্বশেষ পরিস্থিতি</a></h3>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <div class="news-image"><img src="Bow Pic.img.jpg" img sizes height="170px" width="410px"></div>
+                <div class="news-card-content">
+                    <div class="category"><a href="international.html">আন্তর্জাতিক</div>
+                    <h3>বিশ্বের গুরুত্বপূর্ণ ঘটনা ও সর্বশেষ সংবাদ</a></h3>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <div class="news-image"><img src="Bow Pic.img.jpg" img sizes height="170px" width="410px"></div>
+                <div class="news-card-content">
+                    <div class="category"><a href="sports.html">খেলাধুলা</div>
+                    <h3>খেলার মাঠের সর্বশেষ খবর ও আপডেট</h3></a>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <div class="news-image"><img src="politics.jpeg" img sizes height="170px" width="410px"></div>
+                <div class="news-card-content">
+                    <div class="category"><a href="entertainment.html">বিনোদন</div>
+                    <h3>বিনোদন জগতের নতুন খবর ও আপডেট</a></h3>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <div class="news-image"><img src="Bow Pic.img.jpg" img sizes height="170px" width="410px"></div>
+                <div class="news-card-content">
+                    <div class="category"><a href="technology.html">প্রযুক্তি</div>
+                    <h3>প্রযুক্তি দুনিয়ার সর্বশেষ খবর</a></h3>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <h2>বাংলা সংবাদ</h2>
+        <p>সর্বশেষ সংবাদ সবার আগে</p>
+        <p>© ২০২৬ বাংলা সংবাদ — সর্বস্বত্ব সংরক্ষিত</p>
+    </footer>
+
+<script>
+    function updateBanglaDate() {
+        const date = new Date();
+        
+        // বার এবং মাসের নামের বাংলা লিস্ট
+        const days = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+        const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+        
+        // ইংরেজি সংখ্যাকে বাংলায় রূপান্তর করার ফাংশন
+        const toBanglaNumber = (num) => num.toString().replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+
+        const dayName = days[date.getDay()];
+        const dayOfMonth = toBanglaNumber(date.getDate());
+        const monthName = months[date.getMonth()];
+        const year = toBanglaNumber(date.getFullYear());
+
+        // ফরম্যাট: মঙ্গলবার, ২৫ আগস্ট ২০২৬
+        const fullDate = `${dayName}, ${dayOfMonth} ${monthName} ${year}`;
+        
+        // HTML-এ তারিখটি বসানো
+        document.getElementById('live-date').innerText = fullDate;
+    }
+
+    // পেজ লোড হওয়ার সাথে সাথে ফাংশনটি রান করবে
+    updateBanglaDate();
+const jsonUrl = 'https://docs.google.com/spreadsheets/d/1gX73WskIs3D-8IcyPJ24NT0xn1KIEJSjMXOF9nCQqTg/gviz/tq?tqx=out:json';
+
+fetch(jsonUrl)
+    .then(res => res.text())
+    .then(text => {
+        const startIdx = text.indexOf('{');
+        const endIdx = text.lastIndexOf('}') + 1;
+        const jsonData = JSON.parse(text.substring(startIdx, endIdx));
+        const rows = jsonData.table.rows;
+
+        // গুগল শিটের ডাটা ম্যাপিং (১ নম্বর হেডার রো বাদ দিয়ে)
+        const newsList = rows.slice(1).map((row, index) => {
+            const cells = row.c || [];
+            return {
+                id: cells[0] && cells[0].v ? cells[0].v.toString() : (index + 1).toString(),
+                category: cells[1] && cells[1].v ? cells[1].v.toString().toLowerCase().trim() : '',
+                title: cells[2] && cells[2].v ? cells[2].v.toString() : '',
+                summary: cells[3] && cells[3].v ? cells[3].v.toString() : '',
+                image: cells[4] && cells[4].v ? cells[4].v.toString() : 'https://picsum.photos',
+                date: cells[5] && cells[5].v ? cells[5].v.toString() : ''
+            };
+        });
+
+        // ১. মেইন কন্টেইনারে সব খবর রেন্ডার করা
+        const container = document.getElementById('news-container');
+        if (container) {
+            container.innerHTML = '';
+            [...newsList].reverse().forEach(news => {
+                let pageLink = "index.html"; 
+                if (news.category === "জাতীয়" || news.category === "national") pageLink = "national.html";
+                else if (news.category === "রাজনীতি" || news.category === "politics") pageLink = "politics.html";
+                else if (news.category === "আন্তর্জাতিক" || news.category === "international") pageLink = "international.html";
+                else if (news.category === "খেলাধুলা" || news.category === "sports") pageLink = "sports.html";
+                else if (news.category === "বিনোদন" || news.category === "entertainment") pageLink = "entertainment.html";
+                else if (news.category === "প্রযুক্তি" || news.category === "technology") pageLink = "technology.html";
+
+                container.innerHTML += `
+                    <a href="${pageLink}" class="news-card-link" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="news-card">
+                            <img src="${news.image}" alt="${news.title}">
+                            <div class="news-details">
+                                <span class="category-tag" style="text-transform: capitalize; color: green; font-weight: bold;">${news.category}</span>
+                                <span class="news-date" style="font-size: 12px; color: #888; margin-left: 10px;">${news.date}</span>
+                                <h3 style="margin: 10px 0; font-size: 20px; color: #111;">${news.title}</h3>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            });
+        }
+
+        // ২. ডানপাশের সর্বশেষ সংবাদের লিস্ট তৈরি (লাল কালার ও লিংকিং)
+        const latestContainer = document.getElementById('latest-news-container');
+        if (latestContainer) {
+            latestContainer.innerHTML = '';
+            [...newsList].reverse().forEach(news => {
+                latestContainer.innerHTML += `
+                    <div class="latest-item" style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                        <a href="details.html?id=${news.id}" style="color: #cc0000; text-decoration: none; font-weight: bold; display: block;">🔺 ${news.title}</a>
+                    </div>
+                `;
+            });
+        }
+    })
+    .catch(err => console.error('Error fetching news:', err));
+</script>
+
+</body>
+
+</html>  
+ 
